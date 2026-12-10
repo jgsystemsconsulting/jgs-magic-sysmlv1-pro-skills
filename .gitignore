@@ -1,0 +1,9 @@
+# Release-repo .gitignore (v1 pro skills)
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db
+debug.log
+.pytest_cache/
+.zcode/

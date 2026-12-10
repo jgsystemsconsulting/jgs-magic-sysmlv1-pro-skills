@@ -1,0 +1,5 @@
+JGS SysML v1 PRO Skills — External Release
+Version:    0.3.0
+Staged:     2026-12-10T23:46:44.884779+00:00
+Tag:        v0.3.0
+Vendor:     JG Systems Consulting Ltd.
