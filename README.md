@@ -7,7 +7,7 @@ See LICENSE for terms.
 
 **Version:** 0.3.0  
 **Vendor:** JG Systems Consulting Ltd.  
-**Licence:** PRO — requires a valid jgs-magic-sysmlv1-mcp PRO licence. Paid companion to jgs-magic-sysmlv1-free-skills.
+**Licence:** PRO — requires a valid jgs-magic-sysmlv1-mcp PRO licence. Paid companion to jgs-magic-sysmlv1-read-skills.
 
 ---
 
@@ -100,7 +100,7 @@ Skills are installed as top-level siblings under `~/.claude/skills/`. Restart Cl
 - **Report a security issue:** contact JG Systems Consulting Ltd. privately;
   please do not open public issues for vulnerabilities.
 
-**Found a bug? (agents and humans)** If a tool returns malformed or incorrect output, open an issue with the Bug Report form at `../../issues/new/choose`. Include the server version, the tool name, and the exact tool call and its output. This is a *release* repo - the fix is applied upstream by the maintainer, so please file an issue rather than a pull request.
+**Found a bug? (agents and humans)** If a tool returns malformed or incorrect output, open an issue with the [Bug Report form](https://github.com/jgsystemsconsulting/jgs-magic-sysmlv1-pro-skills/issues/new/choose). Include the server version, the tool name, and the exact tool call and its output. This is a *release* repo - the fix is applied upstream by the maintainer, so please file an issue rather than a pull request.
 
 ---
 

@@ -61,7 +61,8 @@ def install(target: pathlib.Path, force: bool, dry_run: bool) -> int:
         print(f"ERROR: no skills found in {SKILLS_SRC}")
         return 1
 
-    target.mkdir(parents=True, exist_ok=True)
+    if not dry_run:
+        target.mkdir(parents=True, exist_ok=True)
     print(f"Target: {target}")
     print(f"Source: {SKILLS_SRC} ({len(skills)} skills)")
     if dry_run:

@@ -42,7 +42,7 @@ release payload around them.
 
 ## 0.1.0 — 2026-06-18
 
-Initial release. Paid companion to jgs-magic-sysmlv1-free-skills.
+Initial release. Paid companion to jgs-magic-sysmlv1-read-skills.
 
 **Skills included (3):**
 
