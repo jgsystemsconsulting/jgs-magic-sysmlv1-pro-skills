@@ -4,8 +4,11 @@ Copyright (c) 2026 JG Systems Consulting Ltd. All Rights Reserved.
 This product is licensed under the JG Systems Consulting Ltd.
 Proprietary Software Licence (see LICENSE).
 
-This product includes, depends on, or interoperates with third-party
-components. The following notices are provided in compliance with the
+This skills pack interoperates with third-party components through
+the jgs-magic-sysmlv1-mcp bridge. Notices for components that ship
+inside the bridge itself (its Java plugin, Groovy templates, and
+Python server) are provided with that distribution. The components
+listed here are the ones this pack itself uses or names. The following notices are provided in compliance with the
 licence terms of those components. Nothing in this file grants any
 rights in or to the proprietary portions of this Software.
 
@@ -54,10 +57,6 @@ THIRD-PARTY COMPONENTS — PLUGIN (JAVA / GROOVY)
 THIRD-PARTY COMPONENTS — SERVER & LICENSING TOOLING (PYTHON)
 ====================================================================
 
-1. cryptography (PyPI)
-   Copyright the cryptography developers.
-   Dual-licensed under Apache License 2.0 and BSD.
-   https://github.com/pyca/cryptography
 
 2. Model Context Protocol (MCP) Python SDK
    Copyright Anthropic, PBC and MCP contributors.
