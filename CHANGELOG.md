@@ -5,7 +5,7 @@ See LICENSE for terms.
 
 # Changelog — JGS SysML v1 PRO Skills
 
-## 0.3.0 - 2026-12-10
+## 0.3.0 - 2026-12-11
 
 Removed the migration skills from this pack. jgs-v1-migrate-read, jgs-v1-migrate-write, and jgs-v1-cross-model now live in the standalone jgs-magic-migration-pro-skills repository. This pack ships only jgs-v1-import-requirements. Staging now emits full skill bodies (the fetch_skill stub mechanism is retired) and aborts unless the migration repo holds the promoted skills.
 

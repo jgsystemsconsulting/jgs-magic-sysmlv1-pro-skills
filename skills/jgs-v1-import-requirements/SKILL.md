@@ -31,7 +31,7 @@ Ask the user:
 
 **If existing package chosen:**
 - Call `mcp__jgs-sysmlv1__find_by_name` with the user's package name.
-- `find_by_name` is model-wide and returns up to 50 results. If result count equals 50, warn: "Results may be truncated — consider providing a more specific name."
+- `find_by_name` is model-wide and returns up to 50 results. If result count equals 50, warn: "Results may be truncated" and ask the user for a more specific name. Loop back and re-run this lookup with the narrower name before proceeding to the branches below — never branch on a possibly truncated result list.
 - If no results: report "Package not found. Please check the name and try again." Stop.
 - If one result: use that element's ID as `target_package_id`.
 - If multiple results: `find_by_name` returns only id, name, type, and ownerId (no qualified name). For each match call `mcp__jgs-sysmlv1__get_qualified_name(element_id=<match id>)`. Present all matches by qualified name. Ask user to select one. Then call `mcp__jgs-sysmlv1__find_by_qualified_name` with the selected qualified name to obtain the confirmed `target_package_id`.
@@ -52,7 +52,7 @@ Parse the content using the rules below to produce a list of sections. Each sect
 **Excel / CSV:**
 - Each sheet = one section. Section name = sheet name.
 - If a sheet contains multiple logical tables separated by blank rows, each table = a sub-section (name = sheet name + table index, e.g. `Interfaces_T1`).
-- Scan column headers: first column header matching `id`, `req`, or `ref` (case-insensitive) → ID field. First column header matching `text`, `requirement`, or `shall` → text field.
+- Scan column headers: first column header matching `id`, `req`, or `ref` (case-insensitive) -> ID field. Then scan for the text field (first header matching `text`, `requirement`, or `shall`) among the remaining columns only — a column already assigned as the ID field is never also the text field, even if its header (e.g. `Requirement ID`) matches both scans.
 - Rows with empty text cells are skipped with warning: `"Row N: no text — skipped"`.
 
 **Word / PDF (numbered requirements):**
@@ -60,7 +60,7 @@ Parse the content using the rules below to produce a list of sections. Each sect
 - Paragraphs whose first token matches `^\d+\.\d+\.\d+` (3 or more dot-separated numbers) are requirement entries.
 - Paragraphs whose first token matches `^[A-Z]{1,5}[-_]?\d{3,5}` (e.g. `REQ-001`, `SRS-0042`) are requirement entries.
 - For Word/PDF input: all other numbered paragraphs with 1–2 numeric parts (e.g. `3.2`) are section headings.
-- The most recent heading before each requirement becomes its section name.
+- The most recent heading before each requirement becomes its section name. Requirements before the first heading go into a `Preamble` section. If the document has no headings at all, everything goes into one section named after the document (or `Requirements` if no title is available); SECTION_CODE then derives from that name.
 
 **Word / PDF (prose):**
 - Section headings become package names. For uploaded files with formatting metadata, bold or heading-styled lines are reliable signals. For pasted plain text, all-caps lines are the only reliable heading signal — treat them as section boundaries.
@@ -72,7 +72,7 @@ Parse the content using the rules below to produce a list of sections. Each sect
 | Situation | Rule |
 |---|---|
 | Paragraph starts with `^[A-Z]{1,5}[-_]?\d{3,5}` | Use that token as `req_id` |
-| Paragraph starts with `^\d+\.\d+\.\d+` (hierarchical) | Reformat: `3.2.1` → `SEC3-002-001` |
+| Paragraph starts with `^\d+\.\d+\.\d+` (hierarchical) | Reformat by joining the numeric parts with `-`, zero-padding every part after the first to 3 digits: `3.2.1` -> `SEC3-002-001`, `3.2.1.4` -> `SEC3-002-001-004` |
 | No ID present (prose) | Auto-assign `<SECTION_CODE>-NNN` (NNN = 001, 002, …) |
 | Duplicate `req_id` (within this run) | Skip second occurrence; log `duplicate-skipped-<req_id>` |
 
@@ -114,7 +114,7 @@ For each section where `requirements` count > 0. For each section where `require
 ### Step 1 — Conflict pre-check
 
 Call `mcp__jgs-sysmlv1__find_by_name` with `name=<section_name>`.
-- `find_by_name` is model-wide — inspect results to see if any match has a parent equal to `target_package_id`.
+- `find_by_name` is model-wide and matches by substring — inspect results for a match whose `name` exactly equals `<section_name>` and whose `ownerId` equals `target_package_id`. Partial-name matches are not conflicts.
 - If a child of `target_package_id` already has the same name, report:
   > "A package named `<section_name>` already exists under the target. Choose: **skip** this section / **rename** (will create `<section_name>-imported`) / **abort** run."
   - skip → log `user-skipped`, continue loop
@@ -139,7 +139,7 @@ mcp__jgs-sysmlv1__begin_batch()
 
 Capture the returned `batch_id`. You must pass this exact value to `commit_batch`.
 
-### Step 4 — Write requirements inside the batch
+### Step 4 — Write requirements (between begin_batch and commit_batch)
 
 For each `{req_id, req_text}` in the section:
 
